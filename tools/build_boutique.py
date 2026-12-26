@@ -253,6 +253,7 @@ def head(title, desc, url, image, extra_ld=""):
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="boutique.css?v={version("boutique.css")}"/>
 {extra_ld}
+  <script src="/cohesif-lien.js" defer></script>
 </head>
 <body>
 """

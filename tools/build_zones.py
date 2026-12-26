@@ -102,7 +102,8 @@ def head(titre, description, url, extra_ld, courant=None):
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="stylesheet" href="services.css" />
   <link rel="stylesheet" href="menu.css" />
-{STYLE}</head>
+{STYLE}  <script src="/cohesif-lien.js" defer></script>
+</head>
 <body>
 
 <header>
