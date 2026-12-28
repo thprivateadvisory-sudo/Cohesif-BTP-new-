@@ -1453,17 +1453,17 @@
     .env-card:hover { border-color: var(--black); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
     .env-visual { height: 150px; position: relative; }
     .env-roof {
-      /* Photo : Peter Muscutt / Unsplash (licence Unsplash) ; motif CSS en repli */
+      /* Visuel d'illustration */
       background:
-        url("https://unsplash.com/photos/TakNBTJn06Y/download?w=1400") center / cover no-repeat,
+        url("img/couvreurs-tuiles.webp") center / cover no-repeat,
         radial-gradient(circle at 50% 0, #f07a45 0 15px, transparent 16px) 0 0 / 32px 18px,
         radial-gradient(circle at 50% 0, #ea5b1f 0 15px, transparent 16px) 16px 9px / 32px 18px,
         #c94a14;
     }
     .env-facade {
-      /* Photo : Cande Westh / Unsplash (licence Unsplash) */
+      /* Visuel d'illustration */
       background:
-        url("https://unsplash.com/photos/ibjKpsKBeRQ/download?w=1400") center / cover no-repeat,
+        url("img/facade-pierre.webp") center / cover no-repeat,
         #f3ece6;
     }
     .env-body { padding: 32px 36px 36px; display: flex; flex-direction: column; flex: 1; }
@@ -2852,7 +2852,7 @@
       </a>
 
       <a href="https://cohesifnet.fr" target="_blank" rel="noopener" class="network-card" style="text-decoration:none; color:inherit; cursor:pointer;">
-        <div class="network-logo"><img loading="lazy" src="https://cohesifnet.fr/logo.png" alt="Cohesif Net" style="max-height:60px; width:auto;" /></div>
+        <div class="network-logo"><img loading="lazy" src="img/logo-cohesif-net.webp" alt="Cohesif Net" style="max-height:60px; width:auto;" /></div>
         <div class="network-desc">Nettoyage · Professionnel</div>
       </a>
 
@@ -3597,7 +3597,7 @@
     const packLabels = {
       'demarrage': 'Pack Démarrage (1 200 € / 6 mois / 1 site)',
       'croissance': 'Pack Croissance (2 400 € / 12 mois / 2 sites)',
-      'groupe': 'Pack Groupe (5 800 € / 12 mois / 8 sites)'
+      'groupe': 'Pack Groupe (5 800 € / 12 mois / 10 sites)'
     };
 
     if (messageField && packLabels[packName]) {
@@ -3778,7 +3778,7 @@
       reply: `Excellente idée ! Le <strong>Groupe Cohesif</strong> propose 3 formules :<br/><br/>
         🥉 <strong>Pack Démarrage</strong> — 1 200 € (6 mois, 1 site)<br/>
         🥈 <strong>Pack Croissance</strong> — 2 400 € (12 mois, 2 sites) ⭐<br/>
-        🥇 <strong>Pack Groupe</strong> — 5 800 € (12 mois, les 8 sites)<br/><br/>
+        🥇 <strong>Pack Groupe</strong> — 5 800 € (12 mois, les 10 sites)<br/><br/>
         Profitez de notre force d'image pour exposer votre marque à une audience qualifiée.<br/><br/>
         <a href="#partenaires" onclick="toggleAiChat()">→ Voir les détails et candidater</a>`
     },
@@ -4193,11 +4193,14 @@
     });
   }
 
-  // Afficher le bouton flottant après 5 secondes
-  setTimeout(function() {
+  // Afficher le bouton flottant une fois le premier écran passé (il masquait les boutons d'accueil)
+  (function() {
     var t = document.getElementById('leasing-trigger');
-    if (t) t.classList.add('show');
-  }, 5000);
+    if (!t) return;
+    function check() { t.classList.toggle('show', window.scrollY > window.innerHeight * 0.8); }
+    window.addEventListener('scroll', check, { passive: true });
+    check();
+  })();
 
   // Fermer avec Echap
   document.addEventListener('keydown', function(e) {
